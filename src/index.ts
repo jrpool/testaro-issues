@@ -1203,6 +1203,24 @@ const issuesData = {
     'wcag': '1.1.1',
     'weight': 4
   },
+  'inconsistentButtonStyles': {
+    'summary': 'inconsistent button styles',
+    'why': 'User cannot easily identify buttons',
+    'wcag': '3.2.4',
+    'weight': 1
+  },
+  'inconsistentHeadingStyles': {
+    'summary': 'inconsistent heading styles',
+    'why': 'User cannot easily identify headings and heading levels',
+    'wcag': '3.2.4',
+    'weight': 1
+  },
+  'inconsistentLinkStyles': {
+    'summary': 'inconsistent link styles',
+    'why': 'User cannot easily identify links',
+    'wcag': '3.2.4',
+    'weight': 1
+  },
   'inconsistentStyles': {
     'summary': 'inconsistent heading, link, or button styles',
     'why': 'User cannot easily distinguish items of different types',
@@ -9111,6 +9129,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Menu buttons and menus behave nonstandardly'
       },
+      'buttonStyles': {
+        'issueID': 'inconsistentButtonStyles',
+        'quality': 1,
+        'what': 'Element style differs from other buttons'
+      },
       'captionLoc': {
         'issueID': 'tableCaptionLoc',
         'quality': 1,
@@ -9171,6 +9194,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Heading has the same text as a previous sibling heading at the same level'
       },
+      'headingStyles': {
+        'issueID': 'inconsistentHeadingStyles',
+        'quality': 1,
+        'what': 'Element style differs from other same-level headings'
+      },
       'hovInd': {
         'issueID': 'hoverIndication',
         'quality': 1,
@@ -9220,6 +9248,11 @@ const rulesData = {
         'issueID': 'attributeObsolete',
         'quality': 1,
         'what': 'Element has a deprecated attribute'
+      },
+      'linkStyles': {
+        'issueID': 'inconsistentLinkStyles',
+        'quality': 1,
+        'what': 'Element style differs from other same-kind links'
       },
       'linkTo': {
         'issueID': 'destinationLink',
