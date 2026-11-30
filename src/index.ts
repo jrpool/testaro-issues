@@ -4609,6 +4609,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Complex table is missing headers attributes of cells'
       },
+      'E-WCAG2AAA.Principle1.Guideline1_3.1_3_1.H43,H63': {
+        'issueID': 'cellHeadersNotInferrable',
+        'quality': 1,
+        'what': 'Relationship among td and th elements of the table is not defined'
+      },
       'E-WCAG2AAA.Principle1.Guideline1_3.1_3_1.H49.AlignAttr': {
         'issueID': 'attributeObsolete',
         'quality': 1,
