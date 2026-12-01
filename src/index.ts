@@ -6661,16 +6661,6 @@ const rulesData = {
         'quality': 1,
         'what': 'Element is script but has the obsolete language attribute'
       },
-      'The name attribute is never allowed on the a element.': {
-        'issueID': 'attributeBad',
-        'quality': 1,
-        'what': 'element is a but has a name attribute'
-      },
-      'The name attribute is never allowed on the section element.': {
-        'issueID': 'attributeBad',
-        'quality': 1,
-        'what': 'element is section but has a name attribute'
-      },
       'The name attribute is obsolete. Consider putting an id attribute on the nearest container instead.': {
         'issueID': 'attributeObsolete',
         'quality': 1,
@@ -7488,6 +7478,11 @@ const rulesData = {
         'issueID': 'headingLevelSkip',
         'quality': 1,
         'what': 'Heading level is more than 1 level inferior to the previous heading'
+      },
+      'The name attribute is never allowed on the .+ element\\.': {
+        'issueID': 'attributeBad',
+        'quality': 1,
+        'what': 'Element is ineligible for a name attribute but has one'
       },
       'The role attribute must not be used on a .+ element which has a table ancestor with no role attribute, or with a role attribute whose value is table, grid, or treegrid\\.': {
         'issueID': 'roleHierarchyBad',
