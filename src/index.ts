@@ -7439,7 +7439,7 @@ const rulesData = {
         'quality': 1,
         'what': 'aria-describedby attribute references an element not in the document'
       },
-      'The aria-haspopup attribute should not be used on element li, since its implicit role is .+\\.': {
+      'The aria-haspopup attribute should not be used on element .+, since its implicit role is .+\\.': {
         'issueID': 'haspopupBad',
         'quality': 1,
         'what': 'Element role is ineligible for an aria-haspopup attribute'
