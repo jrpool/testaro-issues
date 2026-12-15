@@ -5998,6 +5998,16 @@ const rulesData = {
         'quality': 1,
         'what': 'a element has aria-disabled=true but has an href attribute'
       },
+      'An element with the attribute role=menubar should not appear as a descendant of an element with the attribute role=menuitem.': {
+        'issueID': 'roleHierarchyBad',
+        'quality': 1,
+        'what': 'Element has a menubar role but has an ancestor with a menuitem role'
+      },
+      'An element with the attribute role=menuitem should not appear as a descendant of an element with the attribute role=menuitem.': {
+        'issueID': 'roleHierarchyBad',
+        'quality': 1,
+        'what': 'Element has a menuitem role but has an ancestor with that role'
+      },
       'An element with role=group must not be a descendant of an element with role=list.': {
         'issueID': 'roleHierarchyBad',
         'quality': 1,
