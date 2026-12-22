@@ -603,17 +603,11 @@ const issuesData = {
     'wcag': '1.3.1',
     'weight': 4
   },
-  'destinationLink': {
-    'summary': 'link href missing',
-    'why': 'Helper cannot properly explain a link to a user',
-    'wcag': '1.3.1',
-    'weight': 2
-  },
   'destinationNotURL': {
     'summary': 'link destination not URL',
     'why': 'Helper cannot properly explain a link to a user',
     'wcag': '1.3.1',
-    'weight': 1
+    'weight': 2
   },
   'dialogNoText': {
     'summary': 'dialog not named',
@@ -974,7 +968,7 @@ const issuesData = {
   },
   'gestureAlt': {
     'summary': 'no single-pointer alternative to a gesture',
-    'why': 'User unable to make complex gestures cannot perform an operation',
+    'why': 'User cannot perform an operation',
     'wcag': '2.5.1',
     'weight': 4
   },
@@ -1472,6 +1466,12 @@ const issuesData = {
     'why': 'User may be unable to get help differentiating links',
     'wcag': '2.4.4',
     'weight': 1
+  },
+  'linkDestination': {
+    'summary': 'link href missing',
+    'why': 'Helper cannot properly explain a link to a user',
+    'wcag': '1.3.1',
+    'weight': 2
   },
   'linkElementBad': {
     'summary': 'link element invalid',
@@ -3349,7 +3349,7 @@ const rulesData = {
         'whyIgnore': 'invalid'
       },
       'missing_href_on_a': {
-        'issueID': 'destinationLink',
+        'issueID': 'linkDestination',
         'quality': 1,
         'what': 'Link has no href attribute'
       },
@@ -4874,7 +4874,7 @@ const rulesData = {
         'supersededBy': 'E-WCAG2AAA.Principle4.Guideline4_1.4_1_2.H91.A.NoContent'
       },
       'E-AAA.4_1_2.H91.A.NoHref': {
-        'issueID': 'destinationLink',
+        'issueID': 'linkDestination',
         'quality': 1,
         'what': 'Link is misused as a link destination',
         'supersededBy': 'W-WCAG2AAA.Principle4.Guideline4_1.4_1_2.H91.A.NoHref'
@@ -5583,7 +5583,7 @@ const rulesData = {
         'what': 'Link has a name attribute but no href attribute or text'
       },
       'W-WCAG2AAA.Principle4.Guideline4_1.4_1_2.H91.A.NoHref': {
-        'issueID': 'destinationLink',
+        'issueID': 'linkDestination',
         'quality': 1,
         'what': 'Link is misused as an in-page link destination'
       },
@@ -6702,7 +6702,7 @@ const rulesData = {
         'what': 'Element is script with type=speculationrules but its prefetch array has invalid property names'
       },
       'Element a is missing required attribute href.': {
-        'issueID': 'destinationLink',
+        'issueID': 'linkDestination',
         'quality': 1,
         'what': 'a element has no href attribute'
       },
@@ -8182,11 +8182,6 @@ const rulesData = {
         'what': 'Image has no text alternative'
       },
       'input-image-alt': {
-        'issueID': 'imageButtonNoText',
-        'quality': 1,
-        'what': 'Image input has no alt text'
-      },
-      'input-image-alt-present': {
         'issueID': 'imageButtonNoText',
         'quality': 1,
         'what': 'Image input has no alt text'
@@ -9804,7 +9799,7 @@ const rulesData = {
         'what': 'Element style differs from other same-kind links'
       },
       'linkTo': {
-        'issueID': 'destinationLink',
+        'issueID': 'linkDestination',
         'quality': 1,
         'what': 'Link has no href attribute'
       },
