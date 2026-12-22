@@ -416,6 +416,12 @@ const issuesData = {
     'weight': 1,
     'max': 1
   },
+  'captchaLoginRisk': {
+    'summary': 'login CAPTCHA without alternative?',
+    'why': 'User may be unable to solve a puzzle required for logging in',
+    'wcag': '3.3.9',
+    'weight': 1
+  },
   'cellHeadersAmbiguityRisk': {
     'summary': 'cell headers ambiguous?',
     'why': 'User may be unable to get help on relationships in a table',
@@ -833,6 +839,12 @@ const issuesData = {
     'wcag': '2.4.11',
     'weight': 4
   },
+  'focusCoveredPartly': {
+    'summary': 'focused element partly covered',
+    'why': 'User may be unable to see which item will be operated on',
+    'wcag': '2.4.12',
+    'weight': 2
+  },
   'focusDiscrepancy': {
     'summary': 'Tab-focusable elements wrong',
     'why': 'Item selections by a keyboard-only user are useless or impossible',
@@ -862,6 +874,12 @@ const issuesData = {
     'why': 'Keyboard-only user cannot choose an item to operate',
     'wcag': '2.4.7',
     'weight': 1
+  },
+  'focusRemoved': {
+    'summary': 'focus removed by script',
+    'why': 'Keyboard-only user cannot operate an item',
+    'wcag': '2.1.1',
+    'weight': 4
   },
   'focusSurprise': {
     'summary': 'autofocus unexpected',
@@ -906,6 +924,12 @@ const issuesData = {
     'wcag': '4.1',
     'weight': 1
   },
+  'formattedTextLong': {
+    'summary': 'special text formatting abnormally long',
+    'why': 'Text is difficult to read',
+    'wcag': '3.1.5',
+    'weight': 1
+  },
   'formConfusion': {
     'summary': 'forms not distinctly named',
     'why': 'User cannot get help on how some of the page is organized',
@@ -946,6 +970,12 @@ const issuesData = {
     'summary': 'CSS gap invalid',
     'why': 'Content is displayed improperly',
     'wcag': '4.1',
+    'weight': 4
+  },
+  'gestureAlt': {
+    'summary': 'no single-pointer alternative to a gesture',
+    'why': 'User unable to make complex gestures cannot perform an operation',
+    'wcag': '2.5.1',
     'weight': 4
   },
   'governedBadID': {
@@ -1003,6 +1033,12 @@ const issuesData = {
     'why': 'User cannot get help understanding an image used as a heading',
     'wcag': '1.1.1',
     'weight': 4
+  },
+  'headingLabelPlaceholder': {
+    'summary': 'heading or label is placeholder text',
+    'why': 'User cannot get help on the topic of a part of the page or the purpose of an item',
+    'wcag': '2.4.6',
+    'weight': 3
   },
   'headingLength': {
     'summary': 'heading abnormally long',
@@ -1509,6 +1545,12 @@ const issuesData = {
     'wcag': '1.3.1',
     'weight': 2
   },
+  'linkSymbols': {
+    'summary': 'link name contains symbols',
+    'why': 'Helper may read symbols aloud and confuse a user',
+    'wcag': '2.4.4',
+    'weight': 1
+  },
   'linkTextsSame': {
     'summary': 'links named identically',
     'why': 'User cannot get help differentiating links',
@@ -1842,6 +1884,12 @@ const issuesData = {
     'why': 'Invalid code in the page may prevent a helper from working',
     'wcag': '4.1',
     'weight': 3
+  },
+  'paymentRisk': {
+    'summary': 'payment safeguards missing?',
+    'why': 'User may be unable to prevent or reverse an erroneous payment',
+    'wcag': '3.3.4',
+    'weight': 1
   },
   'placeholderPlusAria': {
     'summary': 'element has competing placeholder attributes',
@@ -2373,6 +2421,12 @@ const issuesData = {
     'why': 'Text is difficult to read',
     'wcag': '3.1.5',
     'weight': 1
+  },
+  'textSpacingLoss': {
+    'summary': 'text lost if spacing increased',
+    'why': 'User cannot read some text after adjusting the text spacing for readability',
+    'wcag': '1.4.12',
+    'weight': 4
   },
   'titleAsLabel': {
     'summary': 'control has title instead of label',
@@ -3985,184 +4039,530 @@ const rulesData = {
     },
     'variable': {}
   },
+  // Lower-case-initial IDs are from Editoria11y 2. Upper-case IDs are from Editoria11y 3 (3.0.4).
   'ed11y': {
     'invariant': {
-      'altDeadspace': {
-        'issueID': 'imageTextSpaces',
+      'ALT_FILE_EXT': {
+        'issueID': 'imageTextBad',
         'quality': 1,
-        'what': 'alt attribute of the element contains only spacing characters'
+        'what': 'Image text alternative is or includes a URL, filename, or pixel dimensions'
       },
-      'altEmptyLinked': {
-        'issueID': 'imageLinkNoText',
+      'ALT_MAYBE_BAD': {
+        'issueID': 'imageTextRisk',
         'quality': 1,
-        'what': 'Link name is only an image with no text alternative'
+        'what': 'Image text alternative resembles a filename or other nondescriptive string?'
       },
-      'altImageOf': {
-        'issueID': 'imageTextImage',
+      'ALT_MAYBE_BAD_WARNING': {
+        'issueID': 'imageTextRisk',
         'quality': 1,
-        'what': 'alt attribute of the element states the image is an image'
+        'what': 'Image text alternative contains a number sequence or many hyphens or underscores, so is nondescriptive?'
       },
-      'altImageOfLinked': {
-        'issueID': 'imageTextImage',
-        'quality': 1,
-        'what': 'alt attribute of the intra-link element states the image is an image instead of describing the link purpose'
-      },
-      'altLong': {
-        'issueID': 'imageTextLong',
-        'quality': 1,
-        'what': 'img alt value longer than 160 characters'
-      },
-      'altLongLinked': {
-        'issueID': 'imageTextLong',
-        'quality': 1,
-        'what': 'Linked img alt value longer than 160 characters'
-      },
-      'altMeaningless': {
+      'ALT_PLACEHOLDER': {
         'issueID': 'imageTextBad',
         'quality': 1,
         'what': 'Image text alternative is a common placeholder'
       },
-      'altMeaninglessLinked': {
-        'issueID': 'imageTextBad',
+      'ALT_UNPRONOUNCEABLE': {
+        'issueID': 'imageTextSpaces',
         'quality': 1,
-        'what': 'Image text alternative may describe the image but not the destination of its containing link'
+        'what': 'alt attribute of the element contains only spacing or other unpronounceable characters'
       },
-      'altMissing': {
-        'issueID': 'imageNoText',
-        'quality': 1,
-        'what': 'img element has no alt attribute'
-      },
-      'altNull': {
-        'issueID': 'ignorable',
-        'quality': 0,
-        'what': 'img element not inside a link has an empty alt attribute',
-        'whyIgnore': 'speculative'
-      },
-      'altPartOfLinkWithText': {
-        'issueID': 'ignorable',
-        'quality': 0,
-        'what': 'Name of the link enclosing the img element includes its alt attribute, so may be unclear',
-        'whyIgnore': 'speculative'
-      },
-      'altURL': {
-        'issueID': 'imageTextBad',
-        'quality': 1,
-        'what': 'Image text alternative is a URL instead'
-      },
-      'altURLLinked': {
-        'issueID': 'linkImageTextURL',
-        'quality': 1,
-        'what': 'Text alternative of the link image is a URL'
-      },
-      'blockquoteIsShort': {
-        'issueID': 'blockQuoteShort',
-        'quality': 1,
-        'what': 'Block quote is shorter than 25 characters'
-      },
-      'embedAudio': {
+      'EMBED_AUDIO': {
         'issueID': 'ignorable',
         'quality': 0,
         'what': 'Element is audio, so may lack an accurate transcript',
         'whyIgnore': 'speculative'
       },
-      'embedCustom': {
-        'issueID': 'ignorable',
-        'quality': 0,
-        'what': 'Embedded custom element may fail to be accessible',
-        'whyIgnore': 'speculative'
-      },
-      'embedTwitter': {
-        'issueID': 'ignorable',
-        'quality': 0,
-        'what': 'Element is a Twitter feed, so may add many items on scroll and thus be impractical to exit by keyboard',
-        'whyIgnore': 'speculative'
-      },
-      'embedVideo': {
-        'issueID': 'ignorable',
-        'quality': 0,
-        'what': 'Element is video, so may lack captions',
-        'whyIgnore': 'speculative'
-      },
-      'embedVisualization': {
+      'EMBED_DATA_VIZ': {
         'issueID': 'ignorable',
         'quality': 0,
         'what': 'Element is a visualization, so may lack a nonvisual equivalent',
         'whyIgnore': 'speculative'
       },
-      'headingEmpty': {
+      'EMBED_GENERAL': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Element is embedded content, so may fail to be accessible',
+        'whyIgnore': 'speculative'
+      },
+      'EMBED_MISSING_TITLE': {
+        'issueID': 'iframeTitleBad',
+        'quality': 1,
+        'what': 'Embedded frame has no accessible name'
+      },
+      'EMBED_UNFOCUSABLE': {
+        'issueID': 'unfocusability',
+        'quality': 1,
+        'what': 'iframe element has a negative tabindex attribute'
+      },
+      'EMBED_VIDEO': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Element is video with no track source, so may lack captions',
+        'whyIgnore': 'speculative'
+      },
+      'EMBED_VIDEO_AUTOPLAY': {
+        'issueID': 'animationLong',
+        'quality': 1,
+        'what': 'Autoplaying video longer than 5 seconds cannot be paused'
+      },
+      'HEADING_EMPTY': {
         'issueID': 'headingEmpty',
         'quality': 1,
         'what': 'Heading is empty'
       },
-      'headingIsLong': {
+      'HEADING_EMPTY_WITH_IMAGE': {
+        'issueID': 'headingImageNoText',
+        'quality': 1,
+        'what': 'Heading contains only an image with no text alternative'
+      },
+      'HEADING_FIRST': {
+        'issueID': 'h1Not1st',
+        'quality': 1,
+        'what': 'First heading is neither h1 nor h2'
+      },
+      'HEADING_LONG': {
         'issueID': 'headingLength',
         'quality': 1,
-        'what': 'Heading is longer than 160 characters'
+        'what': 'Heading is longer than 170 characters'
       },
-      'headingLevelSkipped': {
+      'HEADING_SKIPPED_LEVEL': {
         'issueID': 'headingLevelSkip',
         'quality': 1,
         'what': 'Heading level is more than 1 greater than that of the previous heading'
       },
-      'linkDocument': {
-        'issueID': 'nonWebLink',
+      'HEADING_UNPRONOUNCEABLE': {
+        'issueID': 'headingEmpty',
         'quality': 1,
-        'what': 'Element links to a PDF, Word, PowerPoint, or Google Docs document'
+        'what': 'Heading contains only symbols or other unpronounceable characters'
       },
-      'linkNewWindow': {
-        'issueID': 'newTabSurprise',
-        'quality': 0.5,
-        'what': 'Link opens a new window or tab without prior notice'
+      'IMAGE_ALT_TOO_LONG': {
+        'issueID': 'imageTextLong',
+        'quality': 1,
+        'what': 'img alt value longer than 160 characters'
       },
-      'linkNoText': {
+      'IMAGE_DECORATIVE': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'img element not inside a link has an empty alt attribute',
+        'whyIgnore': 'speculative'
+      },
+      'IMAGE_FIGURE_DECORATIVE': {
+        'issueID': 'decorativeImageRisk',
+        'quality': 1,
+        'what': 'Image in a figure with a caption is marked as decorative'
+      },
+      'IMAGE_FIGURE_DUPLICATE_ALT': {
+        'issueID': 'imageTextRedundant',
+        'quality': 1,
+        'what': 'Image text alternative duplicates the figure caption'
+      },
+      'LINK_ALT_FILE_EXT': {
+        'issueID': 'linkImageTextURL',
+        'quality': 1,
+        'what': 'Text alternative of the link image is or includes a URL, filename, or pixel dimensions'
+      },
+      'LINK_ALT_MAYBE_BAD': {
+        'issueID': 'imageTextRisk',
+        'quality': 1,
+        'what': 'Text alternative of the link image resembles a filename or other nondescriptive string?'
+      },
+      'LINK_ALT_MAYBE_BAD_WARNING': {
+        'issueID': 'imageTextRisk',
+        'quality': 1,
+        'what': 'Text alternative of the link image contains a number sequence or many hyphens or underscores, so is nondescriptive?'
+      },
+      'LINK_ALT_UNPRONOUNCEABLE': {
+        'issueID': 'imageTextSpaces',
+        'quality': 1,
+        'what': 'Text alternative of the link image contains only spacing or other unpronounceable characters'
+      },
+      'LINK_DOI': {
+        'issueID': 'linkFileName',
+        'quality': 1,
+        'what': 'Link text is a DOI or other citation URL instead of a link purpose'
+      },
+      'LINK_EMPTY': {
         'issueID': 'linkNoText',
         'quality': 1,
         'what': 'Link has no text'
       },
-      'linkTextIsGeneric': {
+      'LINK_EMPTY_NO_LABEL': {
+        'issueID': 'linkNoText',
+        'quality': 1,
+        'what': 'Link has content but no accessible name'
+      },
+      'LINK_FILE_EXT': {
+        'issueID': 'nonWebLink',
+        'quality': 1,
+        'what': 'Element links to a downloadable file without stating its type'
+      },
+      'LINK_IMAGE_ALT_AND_TEXT': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Name of the link enclosing the img element includes its alt attribute, so may be unclear',
+        'whyIgnore': 'speculative'
+      },
+      'LINK_IMAGE_LONG_ALT': {
+        'issueID': 'imageTextLong',
+        'quality': 1,
+        'what': 'Linked img alt value longer than 160 characters'
+      },
+      'LINK_IMAGE_NO_ALT_TEXT': {
+        'issueID': 'imageLinkNoText',
+        'quality': 1,
+        'what': 'Link content is only an image marked as decorative'
+      },
+      'LINK_MAYBE_BUTTON': {
+        'issueID': 'destinationNotURL',
+        'quality': 1,
+        'what': 'Link has no valid destination and may be misused as a button'
+      },
+      'LINK_NEW_TAB': {
+        'issueID': 'newTabSurprise',
+        'quality': 0.5,
+        'what': 'Link opens a new window or tab without prior notice'
+      },
+      'LINK_PLACEHOLDER_ALT': {
+        'issueID': 'imageTextBad',
+        'quality': 1,
+        'what': 'Text alternative of the link image is a common placeholder'
+      },
+      'LINK_STOPWORD': {
         'issueID': 'linkVaguenessRisk',
         'quality': 1,
         'what': 'Element is a link but has generic content'
       },
-      'linkTextIsURL': {
+      'LINK_SUS_ALT': {
+        'issueID': 'imageTextImage',
+        'quality': 1,
+        'what': 'alt attribute of the intra-link element states the image is an image instead of describing the link purpose'
+      },
+      'LINK_SYMBOLS': {
+        'issueID': 'linkSymbols',
+        'quality': 1,
+        'what': 'Link text contains symbols that assistive technology may read aloud'
+      },
+      'LINK_UNPRONOUNCEABLE': {
+        'issueID': 'linkNoText',
+        'quality': 1,
+        'what': 'Link text contains only symbols or other unpronounceable characters'
+      },
+      'LINK_URL': {
         'issueID': 'linkFileName',
         'quality': 1,
-        'what': 'Name of the element is a file reference instead of a link purpose'
+        'what': 'Link text is a URL instead of a link purpose'
       },
-      'safeLinks': {
-        'issueID': 'emailLinkBad',
+      'MISSING_ALT': {
+        'issueID': 'imageNoText',
         'quality': 1,
-        'what': 'Email link addresses messages that Microsoft will bounce'
+        'what': 'img element has no alt attribute'
       },
-      'tableContainsContentHeading': {
-        'issueID': 'tableHeading',
+      'MISSING_ALT_LINK': {
+        'issueID': 'imageLinkNoText',
         'quality': 1,
-        'what': 'element is a heading within a cell of a table'
+        'what': 'img element is the only link content but has no alt attribute'
       },
-      'tableEmptyHeaderCell': {
-        'issueID': 'tableHeaderEmpty',
+      'MISSING_ALT_LINK_HAS_TEXT': {
+        'issueID': 'imageNoText',
         'quality': 1,
-        'what': 'Element is a table header but has no text'
+        'what': 'img element in a link with text has no alt attribute'
       },
-      'tableNoHeaderCells': {
-        'issueID': 'tableHeaderless',
+      'QA_BLOCKQUOTE': {
+        'issueID': 'blockQuoteShort',
         'quality': 1,
-        'what': 'None of the cells in the table is a th element'
+        'what': 'Block quote is shorter than 25 characters'
       },
-      'textPossibleHeading': {
+      'QA_FAKE_HEADING': {
         'issueID': 'pseudoHeadingRisk',
         'quality': 1,
         'what': 'Styled p element is misused as a heading?'
       },
-      'textPossibleList': {
+      'QA_FAKE_LIST': {
         'issueID': 'pseudoListRisk',
         'quality': 1,
         'what': 'List is miscoded as a paragraph sequence?'
       },
-      'textUppercase': {
+      'QA_IN_PAGE_LINK': {
+        'issueID': 'internalLinkBroken',
+        'quality': 1,
+        'what': 'Same-page destination of the link does not exist'
+      },
+      'QA_JUSTIFY': {
+        'issueID': 'justification',
+        'quality': 1,
+        'what': 'Text is justified'
+      },
+      'QA_PDF': {
+        'issueID': 'nonWebLink',
+        'quality': 1,
+        'what': 'Element links to a PDF document'
+      },
+      'QA_STRONG_ITALICS': {
+        'issueID': 'formattedTextLong',
+        'quality': 1,
+        'what': 'Text longer than 400 characters is bold or italic'
+      },
+      'QA_SUBSCRIPT': {
+        'issueID': 'formattedTextLong',
+        'quality': 1,
+        'what': 'Subscript or superscript text is at least 80 characters long'
+      },
+      'QA_UNDERLINE': {
+        'issueID': 'pseudoLinkUnderlineRisk',
+        'quality': 1,
+        'what': 'Text that is not a link is underlined'
+      },
+      'QA_UPPERCASE': {
         'issueID': 'allCaps',
         'quality': 1,
         'what': 'Element contains more than 4 consecutive upper-case words'
+      },
+      'SUS_ALT': {
+        'issueID': 'imageTextImage',
+        'quality': 1,
+        'what': 'alt attribute of the element states the image is an image'
+      },
+      'TABLES_EMPTY_HEADING': {
+        'issueID': 'tableHeaderEmpty',
+        'quality': 1,
+        'what': 'Element is a table header but has no text'
+      },
+      'TABLES_INVALID_HEADERS_REF': {
+        'issueID': 'cellHeadersOutsideTable',
+        'quality': 1,
+        'what': 'headers attribute does not refer to a header cell in the same table'
+      },
+      'TABLES_MISSING_HEADINGS': {
+        'issueID': 'tableHeaderless',
+        'quality': 1,
+        'what': 'None of the cells in the table is a th element'
+      },
+      'TABLES_SEMANTIC_HEADING': {
+        'issueID': 'tableHeading',
+        'quality': 1,
+        'what': 'element is a heading within a cell of a table'
+      },
+      'TABLES_SINGLE_CELL': {
+        'issueID': 'layoutTable',
+        'quality': 1,
+        'what': 'Table has only 1 cell'
+      },
+      'TABLES_SINGLE_COLUMN': {
+        'issueID': 'layoutTable',
+        'quality': 1,
+        'what': 'Table has only 1 column'
+      },
+      'altDeadspace': {
+        'issueID': 'imageTextSpaces',
+        'quality': 1,
+        'what': 'alt attribute of the element contains only spacing characters',
+        'supersededBy': 'ALT_UNPRONOUNCEABLE'
+      },
+      'altEmptyLinked': {
+        'issueID': 'imageLinkNoText',
+        'quality': 1,
+        'what': 'Link name is only an image with no text alternative',
+        'supersededBy': 'LINK_IMAGE_NO_ALT_TEXT'
+      },
+      'altImageOf': {
+        'issueID': 'imageTextImage',
+        'quality': 1,
+        'what': 'alt attribute of the element states the image is an image',
+        'supersededBy': 'SUS_ALT'
+      },
+      'altImageOfLinked': {
+        'issueID': 'imageTextImage',
+        'quality': 1,
+        'what': 'alt attribute of the intra-link element states the image is an image instead of describing the link purpose',
+        'supersededBy': 'LINK_SUS_ALT'
+      },
+      'altLong': {
+        'issueID': 'imageTextLong',
+        'quality': 1,
+        'what': 'img alt value longer than 160 characters',
+        'supersededBy': 'IMAGE_ALT_TOO_LONG'
+      },
+      'altLongLinked': {
+        'issueID': 'imageTextLong',
+        'quality': 1,
+        'what': 'Linked img alt value longer than 160 characters',
+        'supersededBy': 'LINK_IMAGE_LONG_ALT'
+      },
+      'altMeaningless': {
+        'issueID': 'imageTextBad',
+        'quality': 1,
+        'what': 'Image text alternative is a common placeholder',
+        'supersededBy': 'ALT_PLACEHOLDER'
+      },
+      'altMeaninglessLinked': {
+        'issueID': 'imageTextBad',
+        'quality': 1,
+        'what': 'Image text alternative may describe the image but not the destination of its containing link',
+        'supersededBy': 'LINK_PLACEHOLDER_ALT'
+      },
+      'altMissing': {
+        'issueID': 'imageNoText',
+        'quality': 1,
+        'what': 'img element has no alt attribute',
+        'supersededBy': 'MISSING_ALT'
+      },
+      'altNull': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'img element not inside a link has an empty alt attribute',
+        'whyIgnore': 'speculative',
+        'supersededBy': 'IMAGE_DECORATIVE'
+      },
+      'altPartOfLinkWithText': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Name of the link enclosing the img element includes its alt attribute, so may be unclear',
+        'whyIgnore': 'speculative',
+        'supersededBy': 'LINK_IMAGE_ALT_AND_TEXT'
+      },
+      'altURL': {
+        'issueID': 'imageTextBad',
+        'quality': 1,
+        'what': 'Image text alternative is a URL instead',
+        'supersededBy': 'ALT_FILE_EXT'
+      },
+      'altURLLinked': {
+        'issueID': 'linkImageTextURL',
+        'quality': 1,
+        'what': 'Text alternative of the link image is a URL',
+        'supersededBy': 'LINK_ALT_FILE_EXT'
+      },
+      'blockquoteIsShort': {
+        'issueID': 'blockQuoteShort',
+        'quality': 1,
+        'what': 'Block quote is shorter than 25 characters',
+        'supersededBy': 'QA_BLOCKQUOTE'
+      },
+      'embedAudio': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Element is audio, so may lack an accurate transcript',
+        'whyIgnore': 'speculative',
+        'supersededBy': 'EMBED_AUDIO'
+      },
+      'embedCustom': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Embedded custom element may fail to be accessible',
+        'whyIgnore': 'speculative',
+        'supersededBy': 'EMBED_GENERAL'
+      },
+      'embedTwitter': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Element is a Twitter feed, so may add many items on scroll and thus be impractical to exit by keyboard',
+        'whyIgnore': 'speculative',
+        'supersededBy': 'EMBED_GENERAL'
+      },
+      'embedVideo': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Element is video, so may lack captions',
+        'whyIgnore': 'speculative',
+        'supersededBy': 'EMBED_VIDEO'
+      },
+      'embedVisualization': {
+        'issueID': 'ignorable',
+        'quality': 0,
+        'what': 'Element is a visualization, so may lack a nonvisual equivalent',
+        'whyIgnore': 'speculative',
+        'supersededBy': 'EMBED_DATA_VIZ'
+      },
+      'headingEmpty': {
+        'issueID': 'headingEmpty',
+        'quality': 1,
+        'what': 'Heading is empty',
+        'supersededBy': 'HEADING_EMPTY'
+      },
+      'headingIsLong': {
+        'issueID': 'headingLength',
+        'quality': 1,
+        'what': 'Heading is longer than 160 characters',
+        'supersededBy': 'HEADING_LONG'
+      },
+      'headingLevelSkipped': {
+        'issueID': 'headingLevelSkip',
+        'quality': 1,
+        'what': 'Heading level is more than 1 greater than that of the previous heading',
+        'supersededBy': 'HEADING_SKIPPED_LEVEL'
+      },
+      'linkDocument': {
+        'issueID': 'nonWebLink',
+        'quality': 1,
+        'what': 'Element links to a PDF, Word, PowerPoint, or Google Docs document',
+        'supersededBy': 'QA_PDF'
+      },
+      'linkNewWindow': {
+        'issueID': 'newTabSurprise',
+        'quality': 0.5,
+        'what': 'Link opens a new window or tab without prior notice',
+        'supersededBy': 'LINK_NEW_TAB'
+      },
+      'linkNoText': {
+        'issueID': 'linkNoText',
+        'quality': 1,
+        'what': 'Link has no text',
+        'supersededBy': 'LINK_EMPTY'
+      },
+      'linkTextIsGeneric': {
+        'issueID': 'linkVaguenessRisk',
+        'quality': 1,
+        'what': 'Element is a link but has generic content',
+        'supersededBy': 'LINK_STOPWORD'
+      },
+      'linkTextIsURL': {
+        'issueID': 'linkFileName',
+        'quality': 1,
+        'what': 'Name of the element is a file reference instead of a link purpose',
+        'supersededBy': 'LINK_URL'
+      },
+      'safeLinks': {
+        'issueID': 'emailLinkBad',
+        'quality': 1,
+        'what': 'Email link addresses messages that Microsoft will bounce',
+        'supersededBy': null
+      },
+      'tableContainsContentHeading': {
+        'issueID': 'tableHeading',
+        'quality': 1,
+        'what': 'element is a heading within a cell of a table',
+        'supersededBy': 'TABLES_SEMANTIC_HEADING'
+      },
+      'tableEmptyHeaderCell': {
+        'issueID': 'tableHeaderEmpty',
+        'quality': 1,
+        'what': 'Element is a table header but has no text',
+        'supersededBy': 'TABLES_EMPTY_HEADING'
+      },
+      'tableNoHeaderCells': {
+        'issueID': 'tableHeaderless',
+        'quality': 1,
+        'what': 'None of the cells in the table is a th element',
+        'supersededBy': 'TABLES_MISSING_HEADINGS'
+      },
+      'textPossibleHeading': {
+        'issueID': 'pseudoHeadingRisk',
+        'quality': 1,
+        'what': 'Styled p element is misused as a heading?',
+        'supersededBy': 'QA_FAKE_HEADING'
+      },
+      'textPossibleList': {
+        'issueID': 'pseudoListRisk',
+        'quality': 1,
+        'what': 'List is miscoded as a paragraph sequence?',
+        'supersededBy': 'QA_FAKE_LIST'
+      },
+      'textUppercase': {
+        'issueID': 'allCaps',
+        'quality': 1,
+        'what': 'Element contains more than 4 consecutive upper-case words',
+        'supersededBy': 'QA_UPPERCASE'
       }
     },
     'variable': {}
@@ -5903,6 +6303,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Element has a body ancestor but no itemprop or valid rel attribute'
       },
+      'A link element with a blocking attribute must have a rel attribute whose value contains stylesheet or expect.': {
+        'issueID': 'linkElementBad',
+        'quality': 1,
+        'what': 'Element has a blocking attribute but no rel attribute with stylesheet or expect as its value'
+      },
       'A link element with a color attribute must have a rel attribute that contains the value mask-icon.': {
         'issueID': 'linkElementBad',
         'quality': 1,
@@ -5998,6 +6403,16 @@ const rulesData = {
         'quality': 1,
         'what': 'a element has aria-disabled=true but has an href attribute'
       },
+      'An element that is a child of an element with role=list must have role=listitem.': {
+        'issueID': 'listChild',
+        'quality': 1,
+        'what': 'Element is a child of an element with a list role but has no listitem role'
+      },
+      'An element that is a child of an element with role=menu or role=menubar must have role=group, role=menuitem, role=menuitemcheckbox, role=menuitemradio, or role=separator.': {
+        'issueID': 'menuItemRole',
+        'quality': 1,
+        'what': 'Element is a child of an element with a menu or menubar role but has a role not permitted there'
+      },
       'An element with the attribute role=menubar should not appear as a descendant of an element with the attribute role=menuitem.': {
         'issueID': 'roleHierarchyBad',
         'quality': 1,
@@ -6011,7 +6426,8 @@ const rulesData = {
       'An element with role=group must not be a descendant of an element with role=list.': {
         'issueID': 'roleHierarchyBad',
         'quality': 1,
-        'what': 'Element has a group role but has an ancestor with a list role'
+        'what': 'Element has a group role but has an ancestor with a list role',
+        'supersededBy': 'An element that is a child of an element with role=list must have role=listitem.'
       },
       'An element with role=group that is a descendant of an element with role=menu or role=menubar must contain only elements with role=menuitem, role=menuitemcheckbox, or role=menuitemradio.': {
         'issueID': 'menuItemRole',
@@ -6128,10 +6544,16 @@ const rulesData = {
         'quality': 1,
         'what': 'hidden-type input element has an ARIA attribute'
       },
+      'An li element that is a descendant of a role=listbox element must not have any role value other than group or option.': {
+        'issueID': 'roleHierarchyBad',
+        'quality': 1,
+        'what': 'element is li in a listbox but has no group or option role'
+      },
       'An li element that is a descendant of a role=listbox element or role=list element must not have any role value other than group or option.': {
         'issueID': 'roleHierarchyBad',
         'quality': 1,
-        'what': 'element is li in a listbox or list but has no group or option role'
+        'what': 'element is li in a listbox or list but has no group or option role',
+        'supersededBy': 'An li element that is a descendant of a role=listbox element must not have any role value other than group or option.'
       },
       'An li element that is a descendant of a ul, ol, or menu element with no explicit role value, or a descendant of a role=list element, must not have any role value other than listitem.': {
         'issueID': 'roleHierarchyBad',
@@ -6156,7 +6578,8 @@ const rulesData = {
       'Attribute aria-activedescendant value should either refer to a descendant element, or should be accompanied by attribute aria-owns.': {
         'issueID': 'activeDescendantBadID',
         'quality': 1,
-        'what': 'Element has no aria-owns attribute but its aria-activedescendant attribute references a non-descendant'
+        'what': 'Element has no aria-owns attribute but its aria-activedescendant attribute references a non-descendant',
+        'supersededBy': 'Attribute aria-activedescendant value should either refer to a descendant element, or be accompanied by attribute aria-owns .+\\.'
       },
       'Attribute href without an explicit value seen. The attribute may be dropped by IE7.': {
         'issueID': 'linkElNoHref',
@@ -6854,7 +7277,12 @@ const rulesData = {
         'quality': 1,
         'what': 'Element has no required container or owner'
       },
-      'An element with the attribute role=.+ must not appear as a descendant of an element with the attribute role=button\\.': {
+      'An element with the attribute role=(?:alert|alertdialog|application|dialog|directory|document|feed|log|marquee|math|note|status|tabpanel|timer|toolbar) must not appear as a descendant of (?:the button element|an element with the attribute role=(?:button|img|progressbar|separator|slider))\\.': {
+        'issueID': 'roleHierarchyBad',
+        'quality': 1,
+        'what': 'Element has a role not permitted in a descendant of a button, image, progress bar, separator, or slider'
+      },
+      'An element with the attribute role=(?!(?:alert|alertdialog|application|dialog|directory|document|feed|log|marquee|math|note|status|tabpanel|timer|toolbar) ).+ must not appear as a descendant of an element with the attribute role=button\\.': {
         'issueID': 'activeEmbedding',
         'quality': 1,
         'what': 'Element has a role not permitted in a descendant of an element with a button role'
@@ -6893,6 +7321,11 @@ const rulesData = {
         'issueID': 'ariaRedundant',
         'quality': 1,
         'what': 'ARIA attribute is redundant with the synonymous native attribute'
+      },
+      'Attribute aria-activedescendant value should either refer to a descendant element, or be accompanied by attribute aria-owns .+\\.': {
+        'issueID': 'activeDescendantBadID',
+        'quality': 1,
+        'what': 'aria-activedescendant value references an ineligible element'
       },
       'Bad character . after <\\. Probable cause: Unescaped <\\. Try escaping it as &lt;\\.': {
         'issueID': 'characterBad',
@@ -7444,6 +7877,11 @@ const rulesData = {
         'quality': 1,
         'what': 'explicit role is redundant for its element'
       },
+      'The aria-(?:disabled|errormessage|invalid|level) attribute should not be used on element .+, since its implicit role is .+\\.': {
+        'issueID': 'ariaAttributeBad',
+        'quality': 1,
+        'what': 'ARIA attribute is deprecated for the implicit role of the element'
+      },
       'The aria-describedby attribute references .+, which is not the ID of any element in this document\\.': {
         'issueID': 'descriptionBadID',
         'quality': 1,
@@ -7573,6 +8011,11 @@ const rulesData = {
         'quality': 1,
         'what': 'ARIA role is not inside its required parent'
       },
+      'aria-state-unreachable': {
+        'issueID': 'ariaAttributeBad',
+        'quality': 1,
+        'what': 'Actual state of the element is represented by an ARIA attribute not supported by the element role'
+      },
       'aria-valid-refs': {
         'issueID': 'ariaReferenceBad',
         'quality': 1,
@@ -7617,6 +8060,11 @@ const rulesData = {
         'issueID': 'objectNoText',
         'quality': 1,
         'what': 'canvas element has no accessible name or fallback'
+      },
+      'captcha-alternative': {
+        'issueID': 'captchaLoginRisk',
+        'quality': 1,
+        'what': 'Login form contains a CAPTCHA that may require solving a puzzle'
       },
       'color-contrast': {
         'issueID': 'contrastAA',
@@ -7683,10 +8131,20 @@ const rulesData = {
         'quality': 1,
         'what': 'Radio or checkbox group has no fieldset legend'
       },
+      'financial-form-confirmation': {
+        'issueID': 'paymentRisk',
+        'quality': 1,
+        'what': 'Payment form may fail to make submissions reversible, checked, or confirmed'
+      },
       'focus-not-obscured': {
         'issueID': 'focusCovered',
         'quality': 1,
         'what': 'Focused element is fully obscured by an overlay'
+      },
+      'focus-not-obscured-enhanced': {
+        'issueID': 'focusCoveredPartly',
+        'quality': 1,
+        'what': 'Focused element is at least partly obscured by an overlay'
       },
       'focus-visible': {
         'issueID': 'focusIndicationBad',
@@ -7703,6 +8161,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Frame has no accessible name'
       },
+      'heading-label-placeholder': {
+        'issueID': 'headingLabelPlaceholder',
+        'quality': 1,
+        'what': 'Text of a heading, label, or legend is generic or left over from a template'
+      },
       'heading-order': {
         'issueID': 'headingLevelSkip',
         'quality': 1,
@@ -7717,6 +8180,11 @@ const rulesData = {
         'issueID': 'imageNoText',
         'quality': 1,
         'what': 'Image has no text alternative'
+      },
+      'input-image-alt': {
+        'issueID': 'imageButtonNoText',
+        'quality': 1,
+        'what': 'Image input has no alt text'
       },
       'input-image-alt-present': {
         'issueID': 'imageButtonNoText',
@@ -7788,6 +8256,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Page uses a timed refresh'
       },
+      'meta-refresh-no-exceptions': {
+        'issueID': 'refresh',
+        'quality': 1,
+        'what': 'Page uses a timed refresh (no exception)'
+      },
       'meta-viewport': {
         'issueID': 'metaBansZoom',
         'quality': 1,
@@ -7847,6 +8320,11 @@ const rulesData = {
         'issueID': 'animationLong',
         'quality': 1,
         'what': 'Moving content cannot be paused'
+      },
+      'pointer-gesture-alternative': {
+        'issueID': 'gestureAlt',
+        'quality': 1,
+        'what': 'Swipe, pan, or pinch gesture has no single-pointer alternative'
       },
       'positive-tabindex': {
         'issueID': 'tabIndexPositive',
@@ -7908,6 +8386,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Content is not inside a landmark region'
       },
+      'region-purpose': {
+        'issueID': 'noLandmarks',
+        'quality': 1,
+        'what': 'Page has no landmark regions'
+      },
       'role-required-aria': {
         'issueID': 'ariaMissing',
         'quality': 1,
@@ -7917,6 +8400,11 @@ const rulesData = {
         'issueID': 'keyboardScroll',
         'quality': 1,
         'what': 'Scrollable region is not reachable by keyboard'
+      },
+      'section-heading': {
+        'issueID': 'sectionHeadingless',
+        'quality': 1,
+        'what': 'section element with substantial text has no heading'
       },
       'summary-name': {
         'issueID': 'buttonNoText',
@@ -7943,6 +8431,11 @@ const rulesData = {
         'quality': 1,
         'what': 'Interactive target is smaller than 44 CSS pixels'
       },
+      'text-justified': {
+        'issueID': 'justification',
+        'quality': 1,
+        'what': 'Text is justified to both margins'
+      },
       'text-spacing': {
         'issueID': 'horizontalSpacingFrozen',
         'quality': 1,
@@ -7957,6 +8450,11 @@ const rulesData = {
         'issueID': 'roleBad',
         'quality': 1,
         'what': 'Element has an invalid role'
+      },
+      'video-audio-description': {
+        'issueID': 'videoNoAudioDescription',
+        'quality': 1,
+        'what': 'Video has no audio description track'
       },
       'video-loop-motion': {
         'issueID': 'animationLong',
@@ -8734,6 +9232,11 @@ const rulesData = {
         'quality': 1,
         'what': 'aria-hidden element is focusable or contains a focusable element'
       },
+      'aria-owns-valid': {
+        'issueID': 'governedBadID',
+        'quality': 1,
+        'what': 'aria-owns attribute references the element itself, its ancestor, or an element that another element owns'
+      },
       'aria-prohibited-attr': {
         'issueID': 'attributeBad',
         'quality': 1,
@@ -8804,6 +9307,11 @@ const rulesData = {
         'quality': 1,
         'what': 'canvas element has no text alternative'
       },
+      'click-handler-keyboard-operable': {
+        'issueID': 'eventKeyboardRisk',
+        'quality': 1,
+        'what': 'Click handler on a non-native control is not operable by keyboard'
+      },
       'combobox-name-present': {
         'issueID': 'componentNoText',
         'quality': 1,
@@ -8864,6 +9372,16 @@ const rulesData = {
         'quality': 1,
         'what': 'embed element has no text alternative'
       },
+      'empty-heading': {
+        'issueID': 'headingEmpty',
+        'quality': 1,
+        'what': 'Heading has no accessible name'
+      },
+      'focus-not-removed-by-script': {
+        'issueID': 'focusRemoved',
+        'quality': 1,
+        'what': 'Script removes or moves the focus when the element receives it'
+      },
       'form-control-programmatic-label-present': {
         'issueID': 'controlNoText',
         'quality': 1,
@@ -8902,7 +9420,8 @@ const rulesData = {
       'iframe-title-unique': {
         'issueID': 'iframeTitleBad',
         'quality': 1,
-        'what': 'Frame title is not unique'
+        'what': 'Frame title is not unique',
+        'supersededBy': 'identical-iframes-same-purpose'
       },
       'img-alt-present': {
         'issueID': 'imageNoText',
@@ -8914,10 +9433,20 @@ const rulesData = {
         'quality': 1,
         'what': 'Image input has no text alternative'
       },
+      'invalid-field-error-message': {
+        'issueID': 'errorReferenceBad',
+        'quality': 1,
+        'what': 'Field marked invalid has no exposed text error message'
+      },
       'label-in-name': {
         'issueID': 'visibleLabelNotInName',
         'quality': 1,
         'what': 'Accessible name does not contain the visible text'
+      },
+      'landmark-role-name-present': {
+        'issueID': 'regionNoText',
+        'quality': 1,
+        'what': 'Element with an explicit region or form role has no accessible name'
       },
       'link-in-text-block': {
         'issueID': 'linkIndication',
@@ -9054,6 +9583,11 @@ const rulesData = {
         'quality': 1,
         'what': 'th element does not describe any data cell'
       },
+      'target-size-enhanced': {
+        'issueID': 'targetSmall',
+        'quality': 1,
+        'what': 'Pointer target is smaller than 44 CSS pixels'
+      },
       'target-size-minimum': {
         'issueID': 'targetTiny',
         'quality': 1,
@@ -9063,6 +9597,11 @@ const rulesData = {
         'issueID': 'tableCellHeaderless',
         'quality': 1,
         'what': 'Data cell in a large table has no associated header'
+      },
+      'text-spacing-content-loss': {
+        'issueID': 'textSpacingLoss',
+        'quality': 1,
+        'what': 'Text is clipped or overlaps other text when the text spacing is increased to the WCAG metrics'
       },
       'textbox-name-present': {
         'issueID': 'inputNoText',
